@@ -1,0 +1,176 @@
+/* Custom Styles for EMS Frontend */
+
+/* Toggle Switch */
+.toggle {
+  @apply relative inline-flex h-6 w-11 items-center rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out;
+  @apply bg-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+}
+
+.toggle:checked {
+  @apply bg-primary-600;
+}
+
+.toggle::before {
+  content: '';
+  @apply absolute left-0 inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out;
+}
+
+.toggle:checked::before {
+  @apply translate-x-5;
+}
+
+/* Custom Scrollbar */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #e5e7eb #f9fafb;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Gradient Backgrounds */
+.gradient-primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+.gradient-secondary {
+  background: linear-gradient(135deg, #6b7280 0%, #374151 100%);
+}
+
+/* Card Hover Effects */
+.card-hover {
+  @apply transform transition-all duration-200 ease-in-out;
+}
+
+.card-hover:hover {
+  @apply shadow-lg -translate-y-1;
+}
+
+/* Button Loading State */
+.btn-loading {
+  @apply pointer-events-none relative;
+}
+
+.btn-loading::after {
+  content: '';
+  @apply absolute inset-0 rounded-md bg-white bg-opacity-20;
+}
+
+/* Form Animations */
+.form-slide-up {
+  animation: slideUpFade 0.3s ease-out forwards;
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Status Indicators */
+.status-dot {
+  @apply inline-block w-2 h-2 rounded-full;
+}
+
+.status-active {
+  @apply bg-green-400;
+}
+
+.status-inactive {
+  @apply bg-yellow-400;
+}
+
+.status-terminated {
+  @apply bg-red-400;
+}
+
+/* Progress Bar */
+.progress-bar {
+  @apply w-full bg-gray-200 rounded-full h-2;
+}
+
+.progress-fill {
+  @apply bg-primary-600 h-2 rounded-full transition-all duration-300 ease-in-out;
+}
+
+/* Tooltip */
+.tooltip {
+  @apply relative;
+}
+
+.tooltip::before {
+  content: attr(data-tooltip);
+  @apply absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 text-xs text-white bg-gray-900 rounded opacity-0 pointer-events-none transition-opacity duration-200;
+}
+
+.tooltip:hover::before {
+  @apply opacity-100;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Employee Avatar */
+.employee-avatar {
+  @apply w-10 h-10 rounded-full flex items-center justify-center text-white font-medium text-sm;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+/* Notification Badge */
+.notification-badge {
+  @apply absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-xs text-white font-medium;
+}
+
+/* Mobile Menu */
+.mobile-menu-enter {
+  @apply opacity-0 scale-95;
+}
+
+.mobile-menu-enter-active {
+  @apply opacity-100 scale-100 transition-all duration-200 ease-out;
+}
+
+.mobile-menu-exit {
+  @apply opacity-100 scale-100;
+}
+
+.mobile-menu-exit-active {
+  @apply opacity-0 scale-95 transition-all duration-150 ease-in;
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-break {
+    page-break-after: always;
+  }
+  
+  body {
+    @apply text-black bg-white;
+  }
+}
